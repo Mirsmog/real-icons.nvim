@@ -483,12 +483,14 @@ test("WezTerm can be explicitly forced for future builds", function()
   end)
 end)
 
-test("Ghostty and Kitty support placeholders", function()
+test("Ghostty, Kitty, and Rex support placeholders", function()
   local config = require("real-icons.config")
   local backend = require("real-icons.backend.kitty")
   for _, terminal in ipairs({
     { env = { TERM_PROGRAM = "ghostty" }, name = "ghostty" },
     { env = { TERM = "xterm-kitty", KITTY_WINDOW_ID = "1" }, name = "kitty" },
+    { env = { TERM_PROGRAM = "rex" }, name = "rex" },
+    { env = { TERM = "xterm-rex" }, name = "rex" },
   }) do
     with_terminal_env(terminal.env, function()
       config.setup({ backend = "auto" })
