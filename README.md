@@ -223,7 +223,7 @@ icons by project path. The full reference is in
 
 | Environment | Result |
 | --- | --- |
-| Ghostty / Kitty | Image icons |
+| Ghostty / Kitty / Rex | Image icons |
 | Ghostty / Kitty inside tmux | Image icons with passthrough enabled |
 | Other terminals, including WezTerm, and Neovide | Font icons with `backend = "auto"` |
 

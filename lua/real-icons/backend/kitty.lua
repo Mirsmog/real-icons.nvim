@@ -122,6 +122,10 @@ local function detect_from_env()
     return "kitty", "environment"
   end
 
+  if term_program == "rex" or term:find("xterm%-rex") then
+    return "rex", "environment"
+  end
+
   if
     term_program:find("wezterm", 1, true)
     or vim.env.WEZTERM_PANE
@@ -217,7 +221,7 @@ function M.detect(opts)
   end
 
   local force_kitty = backend == "kitty"
-  local native_placeholders = terminal == "ghostty" or terminal == "kitty"
+  local native_placeholders = terminal == "ghostty" or terminal == "kitty" or terminal == "rex"
   local graphics = native_placeholders or terminal == "wezterm" or force_kitty
   local placeholders = native_placeholders or force_kitty
   local supported = placeholders
